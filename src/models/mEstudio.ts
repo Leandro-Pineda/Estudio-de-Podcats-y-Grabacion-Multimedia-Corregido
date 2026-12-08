@@ -20,6 +20,10 @@ export default class mEstudio {
     }
   }
 
+  procesarReserva(s: mServicio): void {
+    this.procesarServicio(s);
+  }
+
   get ingresoTotalEstudio(): number {
     return this.acMontoTotal;
   }

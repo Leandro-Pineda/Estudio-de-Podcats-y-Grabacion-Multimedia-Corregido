@@ -5,16 +5,20 @@ export default class Servicio {
 
   constructor({
     nombreCliente,
+    cliente,
     horaReservada,
+    horas,
     tipoServicio,
   }: {
-    nombreCliente: string;
-    horaReservada: number;
-    tipoServicio: string;
+    nombreCliente?: string;
+    cliente?: string;
+    horaReservada?: number;
+    horas?: number;
+    tipoServicio?: string;
   }) {
-    this._nombreCliente = nombreCliente.trim();
-    this._horaReservada = +horaReservada;
-    this._tipoServicio = tipoServicio.trim();
+    this._nombreCliente = (nombreCliente ?? cliente ?? "").trim();
+    this._horaReservada = +(horaReservada ?? horas ?? 0);
+    this._tipoServicio = (tipoServicio ?? "Estandar").trim();
   }
 
   set nombreCliente(nc: string) {

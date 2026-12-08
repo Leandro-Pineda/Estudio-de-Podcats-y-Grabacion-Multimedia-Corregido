@@ -5,17 +5,27 @@ export class mGrabacionVideo extends mServicio {
 
   constructor({
     nombreCliente,
+    cliente,
     horaReservada,
+    horas,
     tipoServicio,
-    edicionVertical
+    edicionVertical,
+    clipsRedes
   }: {
-    nombreCliente: string;
-    horaReservada: number;
-    tipoServicio: string;
-    edicionVertical:boolean
+    nombreCliente?: string;
+    cliente?: string;
+    horaReservada?: number;
+    horas?: number;
+    tipoServicio?: string;
+    edicionVertical?: boolean;
+    clipsRedes?: boolean;
   }){
-    super({ nombreCliente, horaReservada, tipoServicio });
-    this._edicionVertical = edicionVertical
+    super({
+      nombreCliente: nombreCliente ?? cliente,
+      horaReservada: horaReservada ?? horas,
+      tipoServicio: tipoServicio ?? "Grabacion",
+    });
+    this._edicionVertical = edicionVertical ?? clipsRedes ?? false
     
   } 
 

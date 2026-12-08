@@ -4,14 +4,22 @@ export class mProduccionMusical extends mServicio {
 
     constructor({
         nombreCliente,
+        cliente,
         horaReservada,
+        horas,
         tipoServicio,
     }: {
-        nombreCliente: string;
-        horaReservada: number;
-        tipoServicio: string;
+        nombreCliente?: string;
+        cliente?: string;
+        horaReservada?: number;
+        horas?: number;
+        tipoServicio?: string;
     }) {
-        super({ nombreCliente, horaReservada, tipoServicio });
+        super({
+            nombreCliente: nombreCliente ?? cliente,
+            horaReservada: horaReservada ?? horas,
+            tipoServicio: tipoServicio ?? "Musical",
+        });
     }
     descuento(): number {
         if (this.horaReservada > 3){
